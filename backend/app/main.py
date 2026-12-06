@@ -12,6 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.routers import ROUTERS
+from app.routers.well_continuation import build_well_continuation_router
 from app.store import store
 
 app = FastAPI(title="土壤污染详查数据系统", version="1.0.0")
@@ -234,6 +235,18 @@ def management_overview():
             "by_status": by_status,
         })
     return result
+
+
+# ========== 换井续接联专项流程（必须在 resource 通配路由之前注册） ==========
+# 同一组业务端点按前缀构建独立路由实例挂载：连字符主前缀 + 下划线模块键 + 语义别名，
+# 方便按 /api/cross-link 风格或 /api/monitor_well 风格的调用方接入。
+for _wc_prefix in (
+    "/api/well-continuation",
+    "/api/well_continuation",
+    "/api/well-switch",
+    "/api/well-relay",
+):
+    app.include_router(build_well_continuation_router(), prefix=_wc_prefix)
 
 
 # 资源路由含 /api/{module}，必须放在 health / overview / cross-link 之后注册，

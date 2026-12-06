@@ -15,6 +15,11 @@
       </div>
     </header>
 
+    <RouterLink v-if="props.moduleKey === 'monitor_well'" class="continuation-entry" to="/well-continuation" data-testid="entry-well-continuation">
+      <span>停旧井 / 启新井的第 8→9 轮井次续接已上线：核销换井续接联、领取加测、补发回执与出发资格核验请到专项页办理。</span>
+      <strong>进入换井续接联 →</strong>
+    </RouterLink>
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -192,3 +197,24 @@ async function reload() {
 
 onMounted(reload)
 </script>
+
+<style scoped>
+.continuation-entry {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  background: #eef5f0;
+  border: 1px solid #b7d8c0;
+  color: #1d5c34;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 4px 0 12px;
+  font-size: 13px;
+  text-decoration: none;
+}
+.continuation-entry strong { white-space: nowrap; }
+@media (max-width: 720px) {
+  .continuation-entry { flex-direction: column; align-items: flex-start; }
+}
+</style>
